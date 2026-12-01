@@ -1,6 +1,7 @@
 // Production helpers/handlers versus independent draw and Bernoulli branch enumeration.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const defaults={
+ dice:{dice:2,sides:6,target:7,target2:8,mode:'exact'},
  bag:{total:20,targets:5,draw:3,required:1,replacement:'without'},
  pool:{dice:5,sides:6,threshold:5,required:2,mode:'atleast'},
  reroll:{dice:5,sides:6,threshold:5,required:1,rule:'failures'},
@@ -85,4 +86,46 @@ const maximum=run('reroll',{dice:1000,sides:1,threshold:1,required:1000});probab
 const largeRelative=run('reroll',{dice:30,sides:6,threshold:6,required:30});
 assert.match(largeRelative.outputs.c.textContent,/^\+\d\.\d+e\+\d+%$/);
 invalid(run('reroll',{dice:''}),'dice');shells.reroll.buttons.reset.click();assert.equal(shells.reroll.dataset.invalid,'false');assert(!shells.reroll.buttons.copy.disabled&&!shells.reroll.buttons.print.disabled);
-console.log(`Draw probability production handlers: ${cases} cases passed (${invalidCases} invalid-state cases), plus helper normalization/exact-tail checks and change/Reset recovery. Five consumers checked by independent enumeration.`);
+// Enumerate actual die face tuples independently of the production sliding-window counts.
+function physicalDice(d,s){
+ const bins=Array(d*s+1).fill(0);
+ function roll(left,sum){if(!left){bins[sum]++;return}for(let face=1;face<=s;face++)roll(left-1,sum+face)}
+ roll(d,0);return bins;
+}
+const exactCount=(s,key)=>BigInt(s.outputs[key].textContent.replaceAll(',',''));
+const diceStart=cases;
+for(let d=1;d<=4;d++)for(let sides=1;sides<=6;sides++){
+ const ref=physicalDice(d,sides),total=ref.reduce((a,b)=>a+b,0);
+ for(let target=0;target<=d*sides+1;target++)for(const mode of ['exact','atleast','atmost','between']){
+  const target2=target+2, expected=ref.reduce((n,h,i)=>n+((
+    mode==='exact'?i===target:mode==='atleast'?i>=target:mode==='atmost'?i<=target:i>=target&&i<=target2
+  )?h:0),0);
+  const s=run('dice',{dice:d,sides,target,target2,mode});
+  assert.equal(exactCount(s,'a'),BigInt(expected));assert.equal(exactCount(s,'b'),BigInt(total));
+  probability(s,'main',expected/total);
+  assert.equal(s.fields.target2.disabled,mode!=='between');assert.equal(s.fields.target2.required,mode==='between');
+  assert.equal(s.outputs.scenario.textContent,`Most likely total: ${ref.indexOf(Math.max(...ref))} (lowest shown if tied).`);
+ }
+}
+for(const [mode,target,key,wins,percent] of [
+ ['exact',30,'min',1n,'<0.01%'],['exact',2970,'max',1n,'<0.01%'],
+ ['atmost',32,'coefficients',496n,'<0.01%'],['atleast',31,'complement',99n**30n-1n,'>99.99%'],
+ ['atleast',30,'certain',99n**30n,'100.00%'],['atleast',2971,'impossible',0n,'0.00%']
+]){
+ const s=run('dice',{dice:30,sides:99,mode,target});
+ assert.equal(exactCount(s,'a'),wins,key);assert.equal(exactCount(s,'b'),99n**30n,key);
+ assert.equal(s.outputs.main.textContent,percent,key);
+}
+for(const key of ['dice','sides','target','target2'])for(const bad of ['',-1,.5,'Infinity','1e309','9007199254740992']){
+ invalid(run('dice',{mode:'between',[key]:bad}),key);
+}
+for(const [key,value] of [['dice',0],['dice',31],['sides',0],['sides',101],['target2',6],['mode','missing']]){
+ invalid(run('dice',{mode:'between',[key]:value}),key);
+}
+const goodDice=run('dice',{target2:''});probability(goodDice,'main',1/6);assert.equal(goodDice.fields.target2.disabled,true);
+goodDice.fields.mode.value='between';goodDice.events.change();invalid(goodDice,'target2');
+goodDice.fields.target2.value='8';goodDice.events.input();assert.equal(exactCount(goodDice,'a'),11n);
+invalid(run('dice',{sides:'6.5'}),'sides');goodDice.buttons.reset.click();assert.equal(exactCount(goodDice,'a'),6n);
+assert.equal(goodDice.dataset.invalid,'false');assert(!goodDice.buttons.copy.disabled&&!goodDice.buttons.print.disabled);
+assert(Object.values(goodDice.fields).every(f=>!f.attrs['aria-invalid']));
+console.log(`Draw probability production handlers: ${cases} cases passed (${invalidCases} invalid-state checks), including ${cases-diceStart} Dice Probability runs, plus helper normalization/exact-tail and change/Reset recovery. Six consumers checked by independent enumeration.`);

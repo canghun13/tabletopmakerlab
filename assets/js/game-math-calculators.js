@@ -1,6 +1,58 @@
-(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],n=x=>{const v=Number(x);return Number.isFinite(v)&&v>=0?v:0},v=(r,k)=>n($(`[name="${k}"]`,r)?.value),txt=(r,k,x)=>{const e=$(`[data-result="${k}"]`,r);if(e)e.textContent=x},pct=x=>`${(Math.max(0,Math.min(1,x))*100).toFixed(2)}%`,num=x=>Number.isFinite(x)?x.toLocaleString(undefined,{maximumFractionDigits:3}):'—',status=(r,x,b=false)=>{const e=$('.status',r);if(e){e.textContent=x;e.classList.toggle('error',b)}},valid=r=>{const bad=$$('input[type="number"]',r).some(i=>i.value.trim()===''||!Number.isFinite(Number(i.value))||Number(i.value)<0);if(bad)status(r,'Use finite, non-negative values in every numeric field.',true);return !bad},logC=(a,b)=>{if(b<0||b>a)return -Infinity;b=Math.min(b,a-b);let s=0;for(let i=1;i<=b;i++)s+=Math.log(a-b+i)-Math.log(i);return s},C=(a,b)=>Math.exp(logC(a,b)),bin=(N,p,k)=>k<0||k>N?0:p===0?Number(k===0):p===1?Number(k===N):Math.exp(logC(N,k)+k*Math.log(p)+(N-k)*Math.log(1-p)),binTail=(N,p,k,exact=false)=>{let s=0;for(let i=exact?k:Math.max(0,k);i<=(exact?k:N);i++)s+=bin(N,p,i);return s},hyper=(N,K,d,k)=>k<0||k>K||d-k>N-K?0:Math.exp(logC(K,k)+logC(N-K,d-k)-logC(N,d)),hyperTail=(N,K,d,k,exact=false)=>{let s=0;for(let i=exact?k:Math.max(0,k);i<=(exact?k:Math.min(K,d));i++)s+=hyper(N,K,d,i);return s},dice=(d,s)=>{let a=[1];for(let z=0;z<d;z++){const b=Array(a.length+s).fill(0);a.forEach((q,i)=>{for(let f=1;f<=s;f++)b[i+f]+=q});a=b}return a},pick=(mode,x,a,b)=>mode==='exact'?x===a:mode==='atleast'?x>=a:mode==='atmost'?x<=a:x>=a&&x<=b,base=r=>{if(!valid(r))return null;return r},copy=r=>navigator.clipboard?.writeText($('.result-panel',r).innerText).then(()=>status(r,'Results copied.')).catch(()=>status(r,'Copy is unavailable in this browser.',true));
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],n=x=>{const v=Number(x);return Number.isFinite(v)&&v>=0?v:0},v=(r,k)=>n($(`[name="${k}"]`,r)?.value),txt=(r,k,x)=>{const e=$(`[data-result="${k}"]`,r);if(e)e.textContent=x},pct=x=>`${(Math.max(0,Math.min(1,x))*100).toFixed(2)}%`,num=x=>Number.isFinite(x)?x.toLocaleString(undefined,{maximumFractionDigits:3}):'—',status=(r,x,b=false)=>{const e=$('.status',r);if(e){e.textContent=x;e.classList.toggle('error',b)}},valid=r=>{const bad=$$('input[type="number"]',r).some(i=>i.value.trim()===''||!Number.isFinite(Number(i.value))||Number(i.value)<0);if(bad)status(r,'Use finite, non-negative values in every numeric field.',true);return !bad},logC=(a,b)=>{if(b<0||b>a)return -Infinity;b=Math.min(b,a-b);let s=0;for(let i=1;i<=b;i++)s+=Math.log(a-b+i)-Math.log(i);return s},C=(a,b)=>Math.exp(logC(a,b)),bin=(N,p,k)=>k<0||k>N?0:p===0?Number(k===0):p===1?Number(k===N):Math.exp(logC(N,k)+k*Math.log(p)+(N-k)*Math.log(1-p)),binTail=(N,p,k,exact=false)=>{let s=0;for(let i=exact?k:Math.max(0,k);i<=(exact?k:N);i++)s+=bin(N,p,i);return s},hyper=(N,K,d,k)=>k<0||k>K||d-k>N-K?0:Math.exp(logC(K,k)+logC(N-K,d-k)-logC(N,d)),hyperTail=(N,K,d,k,exact=false)=>{let s=0;for(let i=exact?k:Math.max(0,k);i<=(exact?k:Math.min(K,d));i++)s+=hyper(N,K,d,i);return s},base=r=>{if(!valid(r))return null;return r},copy=r=>navigator.clipboard?.writeText($('.result-panel',r).innerText).then(()=>status(r,'Results copied.')).catch(()=>status(r,'Copy is unavailable in this browser.',true));
 const calc={
-dice(r){if(!base(r))return;const d=v(r,'dice'),s=v(r,'sides'),a=v(r,'target'),b=v(r,'target2'),mode=$('[name="mode"]',r).value;if(!d||!s||d>30||s>100){status(r,'Use 1–30 dice with 1–100 sides for an exact distribution.',true);return}const q=dice(d,s),total=s**d,win=q.reduce((x,c,i)=>x+(pick(mode,i,a,b)?c:0),0),mean=d*(s+1)/2;txt(r,'main',pct(win/total));txt(r,'a',num(win));txt(r,'b',num(total));txt(r,'c',num(mean));txt(r,'d',`${d}–${d*s}`);txt(r,'scenario',`Target is ${(mean-a).toFixed(1)} from the average total. Peak outcome: ${q.indexOf(Math.max(...q))}.`);status(r,'Exact outcome counts are shown for this dice pool.');},
+dice(r){
+  const controls=Object.fromEntries(['dice','sides','mode','target','target2'].map(key=>[key,$(`[name="${key}"]`,r)]));
+  const mode=controls.mode.value,between=mode==='between';
+  controls.target2.disabled=!between;
+  controls.target2.required=between;
+  $$('[aria-invalid]',r).forEach(input=>input.removeAttribute('aria-invalid'));
+  const fail=(key,message)=>{
+    r.dataset.invalid='true';controls[key].setAttribute('aria-invalid','true');
+    txt(r,'main','Check inputs');['a','b','c','d'].forEach(key=>txt(r,key,'—'));
+    $('.result-unit',r).textContent='Probability unavailable';
+    txt(r,'scenario','No report is available until the dice inputs are corrected.');
+    $$('.copy,.print',r).forEach(button=>button.disabled=true);status(r,message,true);
+  };
+  if(!['exact','atleast','atmost','between'].includes(mode)){fail('mode','Select an available target mode.');return}
+  const values={};
+  for(const [key,min,max,label] of [
+    ['dice',1,30,'Number of dice'],['sides',1,100,'Sides per die'],
+    ['target',0,Number.MAX_SAFE_INTEGER,'Target value'],...(between?[['target2',0,Number.MAX_SAFE_INTEGER,'Upper target']]:[])
+  ]){
+    const raw=controls[key].value.trim(),value=Number(raw);
+    if(raw===''||!Number.isSafeInteger(value)||value<min||value>max){
+      fail(key,max===Number.MAX_SAFE_INTEGER?`${label} must be a non-negative safe whole number.`:`${label} must be a whole number from ${min} to ${max}.`);
+      return;
+    }
+    values[key]=value;
+  }
+  const {dice:d,sides:s,target:a,target2:b}=values;
+  if(between&&b<a){fail('target2','The upper target must be at least the lower target.');return}
+  // Sum the last s previous counts for each total; BigInt preserves every integer outcome.
+  let distribution=[1n];
+  for(let die=1;die<=d;die++){
+    const next=Array(die*s+1).fill(0n);let window=0n;
+    for(let sum=1;sum<next.length;sum++){
+      window+=(distribution[sum-1]??0n)-(distribution[sum-s-1]??0n);
+      next[sum]=window;
+    }
+    distribution=next;
+  }
+  const lower=mode==='atmost'?d:a,upper=mode==='atleast'?d*s:between?b:a;
+  let wins=0n,peak=d;
+  for(let sum=d;sum<=d*s;sum++){
+    if(sum>=lower&&sum<=upper)wins+=distribution[sum];
+    if(distribution[sum]>distribution[peak])peak=sum;
+  }
+  const total=BigInt(s)**BigInt(d),hundredths=(wins*10000n+total/2n)/total;
+  const percent=wins>0n&&hundredths===0n?'<0.01%':wins<total&&hundredths===10000n?'>99.99%':`${(Number(hundredths)/100).toFixed(2)}%`;
+  txt(r,'main',percent);txt(r,'a',wins.toLocaleString('en-US'));txt(r,'b',total.toLocaleString('en-US'));
+  txt(r,'c',num(d*(s+1)/2));txt(r,'d',`${d}–${d*s}`);
+  $('.result-unit',r).textContent='Chance of matching the target';
+  txt(r,'scenario',`Most likely total: ${peak} (lowest shown if tied).`);
+  r.dataset.invalid='false';$$('.copy,.print',r).forEach(button=>button.disabled=false);
+  status(r,'Exact outcome counts for independent, fair dice. The displayed percentage is rounded.');
+},
 pool(r){
   const fail=(key,message)=>{
     r.dataset.invalid='true';$(`[name="${key}"]`,r).setAttribute('aria-invalid','true');
