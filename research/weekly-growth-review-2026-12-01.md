@@ -49,6 +49,14 @@ Priority A was met; no separate expansion discovery or new-family count. Preserv
 - 100-page content audit clean; all 102 HTML files had no duplicate IDs; 13 production JS syntax checks; sitemap/canonical/robots/JSON-LD/GA4/contact/asset paths and scope preservation pass. Target W3C submitted-source test: 0 errors, one informational message. Diff check clean. The known protected homepage W3C badge issues were not addressed or retested.
 - Installed Edge local: **39 geometry checks** at 1440/1280/1024/900/768/600/480/390, including 11 regression pages at 1440/390. Large exact counts, invalid/recovery, repeat/change/Reset, actual clipboard, mobile menu, valid print dispatch and print-media input/output, invalid print suppression, and review of desktop/mobile/print screenshots passed. No horizontal overflow, clipped controls, console errors/warnings, page errors or asset failures in those checks. Native printer pagination and actual GA4 delivery not tested; analytics transport disabled.
 
+## Production verification
+
+- Implementation `b2d10f82681df2349ecfb3cd5400f48974d7e4e1` pushed to `main`. [Exact-SHA GitHub Pages run 46574294951](https://github.com/canghun13/tabletopmakerlab/actions/runs/46574294951) succeeded December 1 at 13:15:16 KST.
+- After deployment, 24 sampled public HTML/asset responses returned 200 and matched commit source. HTTP apex and HTTPS www both landed on the HTTPS apex. Target W3C public URL: 0 errors, one informational message. Target static JSON-LD parsed, canonical/robots/contact/GA4 and sitemap's 100 URLs retained.
+- Installed Edge repeated all 39 checks across the eight widths and 11 regression pages. Public `2d6` exact 7 = **6/36, 16.67%**, Between 7 and 8 = **11/36, 30.56%**, and `30d99` exact 30 = **one out of exactly 99^30, <0.01%**. Fractional faces now show a useful error, not an exception or stale report. Actual clipboard, change/Reset, mobile nav, print dispatch/current inputs and invalid print suppression passed. Mobile valid/invalid and print screenshots reviewed.
+- Public browser errors, warnings, page errors, internal asset failures, external asset failures, visible clipping and page overflow: **0** in checked cases. Live GA4 analytics transport was suppressed; native print pagination remains unverified.
+- **Targeted FIX closed.** The closing commit updates this record and handover only; its exact SHA, Pages run and clean synchronization are checked from Git and reported separately.
+
 ## Next
 
 1. Obtain overall indexing states and redirect identities; monitor the original 54-URL cohort without changing URLs or sitemap on count alone.
