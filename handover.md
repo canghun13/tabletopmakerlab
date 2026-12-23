@@ -16,7 +16,7 @@
 - Platform fees (Kickstarter, Gamefound) are stated as numbers with official sources and a review date on the page.
 - Calculator default inputs are illustrative examples, labelled as editable assumptions; they are not market data.
 - Titles, H1s and URLs may change when the page content changes; `lastmod` is set only for pages whose content actually changed, with that date.
-- QA browser runs block GA4 requests so test traffic does not reach analytics.
+- Local QA must block GA4 requests. On 2026-12-23 a handful of live-site checks in a cloud browser did load GA4 normally, so a few page views that day may be QA.
 - Overlapping tools were merged (Advance Recoupment into Royalty, Freight per Game into Landed Cost). Remaining tools each answer a different question.
 - The homepage badge block is owner-managed and is not edited.
 
@@ -1898,3 +1898,8 @@ Weak families were removed here when they reduced to a generic checklist, requir
 ## 2026-12-23 - 마지막 점검
 
 - Landed Cost 본문의 빈 "Cost category breakdown" 블록(값이 채워지지 않던 잔여 요소) 제거. 보강 도구 5개의 빈 scenario 문단 제거. 전체 도구 페이지에서 빈 결과 칸 0건.
+
+## 2026-12-23 - 자가출판 가이드 예시 계산 오류 수정
+
+- `guides/publisher-self-publishing.html`: 같은 날 새로 쓴 예시가 착지가 $33,000을 이중 차감(기여이익에 이미 반영됨)해 전량 판매 이익을 $10,000로 잘못 표시. $43,000으로 수정하고, 현금 회수에 필요한 직접판매 약 1,417부와 1,000부만 팔린 경우(-$15,000)로 위험 설명 교체.
+- 운영 원칙의 GA4 차단 문장을 사실대로 정정(실사이트 확인 방문 일부는 GA4에 잡혔을 수 있음).
