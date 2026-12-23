@@ -25,3 +25,10 @@
 .content-page .source-list{font-size:14px}.content-page .source-list a{overflow-wrap:anywhere}
 .content-page .related{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.content-page .related a{border:1px solid var(--ink);padding:8px 12px;text-decoration:none;color:var(--ink);font-size:14px}
 @media(max-width:520px){.content-page table{font-size:13px}.content-page th,.content-page td{padding:7px 6px}}
+/* footer: four link columns, visible logo bar on dark background */
+.site-footer .brand-mark i:first-child{background:var(--paper)}
+@media(min-width:721px){.site-footer .footer-links{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.footer-bottom [data-year]{display:inline;margin:0}
+/* homepage: six cards as 3 + 3; stacked buttons align left on phones */
+@media(min-width:900px){.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.button.alt{margin-left:0}.button:not(.alt){margin-right:8px}}
