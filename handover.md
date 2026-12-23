@@ -18,7 +18,7 @@
 - Titles, H1s and URLs may change when the page content changes; `lastmod` is set only for pages whose content actually changed, with that date.
 - Local QA must block GA4 requests. On 2026-12-23 a handful of live-site checks in a cloud browser did load GA4 normally, so a few page views that day may be QA.
 - Overlapping tools were merged (Advance Recoupment into Royalty, Freight per Game into Landed Cost). Remaining tools each answer a different question.
-- The homepage badge block is owner-managed and is not edited.
+- The homepage badge block is owner-managed: badges, links and images are not changed. Its HTML syntax errors were fixed on 2026-12-23 at the owner's request.
 
 ## Project overview
 
@@ -1911,3 +1911,8 @@ Weak families were removed here when they reduced to a generic checklist, requir
 - Kickstarter 가이드: 권장 계획 요율 8%가 같은 페이지 표(8.3~8.6%)보다 낮던 모순을 8.5%로 수정. 근거 없는 문구 정리(카드 사이즈, 해외 카드). 박스 예시 칸 수, 견적 가이드 문구, About의 오래된 소개 수정.
 - 기록 정정: 도구 수 67, fixture는 9종이 아니라 8종.
 - QA: 35개 계산기의 모든 숫자 칸에 0/1/2/0.5/1,000,000 및 전체 0/1 입력, 비유한값·페이지 오류 0. 새로 쓴 가이드·레퍼런스 예시 숫자 재검산.
+
+## 2026-12-23 - 홈 배지 영역 HTML 오류 수정
+
+- 소유자 지시로 문법 오류만 수정: `height="36px"` 3곳 → `height="36"`, 남는 `</div>` 1개 제거. 배지 링크·이미지 12개는 동일.
+- W3C Nu 검사기(vnu-jar)로 공개 페이지와 리디렉트 스텁 전체 검사: 오류 0.
