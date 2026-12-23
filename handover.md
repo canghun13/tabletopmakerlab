@@ -1813,3 +1813,16 @@ Weak families were removed here when they reduced to a generic checklist, requir
 - QA: 6,139 counted fixture cases pass (1,070 added Dice runs), plus Balance and Crowdfunding suites; 100-page content audit clean, 102 HTML duplicate IDs 0, 13 JS syntax checks pass, target source/public W3C errors 0 (one informational message each). Local and public installed Edge each passed 39 checks covering 1440/1280/1024/900/768/600/480/390 and 11 regression pages. Tested exact and boundary values, error/recovery/Reset, real clipboard, mobile menu and valid/invalid print handling. Public clipping, page overflow, console errors/warnings, page errors and asset failures all 0 in scope. Native printer pagination and actual GA4 delivery not tested.
 - Deployment complete: `b2d10f82681df2349ecfb3cd5400f48974d7e4e1`, [Pages run 46574294951](https://github.com/canghun13/tabletopmakerlab/actions/runs/46574294951) succeeded Dec 1 at 13:15:16 KST. Public 24 sampled URLs HTTP 200/source match; HTTP and www land on HTTPS apex; canonical/GA4/contact/robots/sitemap retained. **Targeted FIX closed**. Closing docs-only commit SHA and final remote/clean state are verified from Git, not self-referenced here.
 - Next: obtain overall indexing/redirect evidence, dated Bing exports, and comparable marketing channel-to-landing engagement. Keep the exact 54-URL cohort and existing URLs unchanged until actionable evidence arrives.
+
+## 2026-12-23 - 관리 이관(Claude) 및 계산기 로직·입력 검증 일괄 수정
+
+- 관리 주체: 이 날짜부터 Claude가 관리. 시작 커밋 `5205a79`(Pages 배포 SHA 일치 확인).
+- Board Game Box Size Estimator: 정육면체(부피의 세제곱근) 출력이 가장 큰 부품보다 작은 상자를 권하는 논리 오류였음. 이제 가장 긴·넓은 평면 부품(접은 보드/슬리브 카드)으로 내부 바닥면을 정하고, 계획 부피(허용치 포함)를 바닥면으로 나눈 깊이를 출력(가장 높은 주사위·토큰보다 작지 않음). 결과는 `L × W × H mm`. 카드 더미를 깊이 이하 칸(well)으로 나눈 수, 한 층에 안 들어갈 때 경고, 깊이가 길이보다 크면 세운 카드 트레이로 안내. 슬리브 여유 치수 입력(`sleeve-over`, 기본 3 mm) 추가. 기본값 결과 220 × 220 × 20 mm.
+- 초기 계산기 28개(calculators / production / crowdfunding / publishing / reinforcement JS): 빈칸·음수·비숫자·% 100 초과·0 나눗수·소수 개수 입력 시 이전 결과가 남고 복사/인쇄가 가능하던 문제 수정. 공통 `TMLguard`가 결과를 지우고 해당 칸 표시(aria-invalid), 복사/인쇄 비활성화, 인쇄 시 결과 숨김, 고치면 즉시 복구. Cards per Sheet는 기존 자체 검증 유지.
+- Punchboard: 토큰 폭·간격 0 → `∞ tokens`/`NaN%` 제거(0 불가 검증 + 0 나눗셈 방지).
+- Production Overage: '불량 허용 부수'에 반올림 여유분이 섞이던 문제 수정(기본값 160 → 65). 반올림 부수 별도 표기, 예상 판매 가능 부수는 실제 예상 불량 기준.
+- Print-and-Play: 미사용 면적 % 계산에서 ×100 누락(항상 99%대) 수정 → 기본 20.9%.
+- Inventory Runway: 수요 0이면 `0 months` 대신 `No demand entered`.
+- reinforcement 6개 도구의 결과 라벨 'First/Second/Third measure'를 실제 의미 라벨로 교체.
+- 변경 JS 5개와 calculators.css 참조에 `?v=20261223` 캐시 무효화.
+- QA: 기존 fixture 전부 통과(6,139+), 28개 도구 기본값 동일(Box 제외 의도적 변경), 빈칸 시 이전 결과 잔존 0건, 0 입력 비유한값 0건, 복구/Reset 정상, 페이지 오류 0.
