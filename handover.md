@@ -1843,3 +1843,16 @@ Weak families were removed here when they reduced to a generic checklist, requir
 - `site.js` 참조를 전 페이지 `?v=20261223`로 통일.
 - `_config.yml` 추가: GitHub Pages(Jekyll)가 `README.md`, `handover.md`, `research/`, `tools/*.py`, fixture/QA 스크립트를 공개 사이트에 올리지 않도록 제외(저장소에는 그대로 있음). 페이지 HTML은 front matter가 없어 Jekyll이 그대로 복사.
 - QA: 헤더/푸터 각 1개(중복 삽입 없음), partial fetch 0건, 모바일 메뉴 열림·aria-expanded 정상, 페이지 오류 0, content_audit 이슈 0.
+
+## 2026-12-23 - 얇은 가이드·레퍼런스 재작성, 허브·계산기 본문 보강
+
+- 가이드 10개 + 레퍼런스 5개를 실제 데이터·표·계산 예시·출처 목록·검토일(2026-12-23)이 있는 페이지로 전면 재작성. 생성 원본은 저장소 밖 스크립트였고, 이후 수정은 HTML을 직접 편집.
+  - Kickstarter 수수료: 5% 플랫폼 + Stripe 3% + $0.30/건(10달러 미만 5% + $0.08), 세금·Pledge Manager 처리, 후원액별 실효 요율 표, $50,000/700명 예시. 출처: kickstarter.com/help/fees(2026-12-22 확인), 헬프센터.
+  - Gamefound 수수료: 5% + 3% + 0.20/건, Pledge Manager는 수수료 없음(추가 결제분에만 부과), Kickstarter와 같은 캠페인 비교표. 7/27 감사에서 삭제됐던 실제 수치·출처를 복원한 것.
+  - 카드 사이즈(mm/inch 표, 슬리브 여유, 블리드), 카드 스톡·슬리브 두께(GSM·코어·마이크론, 덱 높이 표), 박스·보드 사이즈(제조사 외치수/내치수, 접지 방식), 펀치보드(두께·블리드·간격·수율 예시), 제조 용어집(35개), Incoterms(EXW/FOB/DDP 책임표·착지가 비교), Landed cost, 유통 마진·로열티(기준가별 비교), 퍼블리셔 vs 자가출판, 인쇄 부수, 시제품→양산 체크리스트, 견적 비교, 크라우드펀딩 비용 체크리스트(손익분기 약 590명 예시).
+- Guides/Reference 허브: "first release"·동일 문구 카드 설명을 실제 페이지 설명으로 교체하고 주제별로 묶음. 제목·description 갱신.
+- 짧은 계산기 9개(Freight per Game, Insert Clearance, Advance Recoupment, Print-and-Play, Publisher Profit, Component Volume, Direct vs Distribution, Inventory Runway, Royalty)에 기본값 기준 계산 예시와 자주 묻는 질문 추가(수치 직접 검산).
+- `site.css`에 기사형 페이지 스타일(표, 콜아웃, 체크리스트, 용어집, 출처) 추가, 참조를 `?v=20261223`로 통일. `llms.txt` 현재 상태로 갱신.
+- sitemap: 오늘 실질적으로 내용이 바뀐 28개 URL에만 `lastmod 2026-12-23` 추가(나머지는 정확한 날짜가 없어 생략 유지).
+- QA: 100페이지 390/1280px 가로 넘침·NaN·헤더/푸터 누락·JS 오류 0, 중복 description 0, 깨진 링크 0, content_audit 이슈 0, 본문 5-gram 유사도 25% 초과 쌍 0.
+- 수치 갱신 주의: Kickstarter·Gamefound 수수료는 약관이 바뀔 수 있으니 분기마다 출처 페이지 재확인.

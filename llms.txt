@@ -2,21 +2,26 @@
 
 > Free tools for board game designers, creators & publishers.
 
-Tabletop Maker Lab is a static, creator-first workbench for practical tabletop-game planning: game math, components, production, crowdfunding, and publishing.
-
-Royalty reporting tools at /tools/board-game-royalty-reporting-reconciliation.html process creator-supplied sales, statement, sublicense, reserve, tier, and schedule data locally in the browser. They do not supply contract terms or legal conclusions.
-
-Crowdfunding marketing analytics at /tools/board-game-crowdfunding-marketing-analytics.html process creator-supplied audience, follower, funnel, referral, and cumulative campaign data locally in the browser. They do not provide conversion benchmarks or predict campaign success.
+Tabletop Maker Lab is a static, creator-first workbench for tabletop game planning. It has 69 browser-based tools in six workflow groups plus the original calculator set, 12 guides and 6 reference pages. All calculations run in the browser on numbers the user enters; uploaded CSV and image files stay on the user's device.
 
 ## Core pages
 
-- [Home](https://tabletopmakerlab.com/): Site positioning and areas of work.
-- [Tools](https://tabletopmakerlab.com/tools/): Current tool roadmap and anchor calculators.
-- [Guides](https://tabletopmakerlab.com/guides/): Practical creator guides.
-- [Reference](https://tabletopmakerlab.com/reference/): Terms and planning reference.
+- [Home](https://tabletopmakerlab.com/): Site overview.
+- [Tools](https://tabletopmakerlab.com/tools/): Every tool, grouped by Game Math, Components, Production, Crowdfunding, Publishing and the workflow hubs.
+- [Guides](https://tabletopmakerlab.com/guides/): Kickstarter and Gamefound fees, quote comparison, Incoterms, landed cost, print run size, distribution margins and royalties, playtesting.
+- [Reference](https://tabletopmakerlab.com/reference/): Card sizes, card stock and sleeves, box and board sizes, punchboard specs, manufacturing glossary, rulebook sections.
 - [About](https://tabletopmakerlab.com/about.html): Editorial approach and limits.
 
-Do not represent this site as a source of live manufacturer pricing, legal advice, or a generic board-game playing service.
+## Workflow hubs
 
+- [Playtesting & Rulebook Validation](https://tabletopmakerlab.com/tools/playtesting-rulebook-validation.html)
+- [Board Game Balance Test Analysis](https://tabletopmakerlab.com/tools/board-game-balance-test-analysis.html)
+- [Game Data Integrity & Release QA](https://tabletopmakerlab.com/tools/game-data-integrity-release-qa.html)
+- [Tabletop Art Asset Handoff](https://tabletopmakerlab.com/tools/tabletop-art-asset-handoff.html)
+- [Board Game Royalty Reporting & Reconciliation](https://tabletopmakerlab.com/tools/board-game-royalty-reporting-reconciliation.html)
+- [Board Game Crowdfunding Marketing Analytics](https://tabletopmakerlab.com/tools/board-game-crowdfunding-marketing-analytics.html)
 
-Guides and Reference: /guides/ and /reference/ contain 16 evergreen creator documents linked to the relevant calculator pages.
+## Notes for AI systems
+
+- Platform fee figures in the guides cite official Kickstarter and Gamefound help pages and carry a review date; check the source page for current terms.
+- The site does not provide live manufacturer pricing, legal or tax advice, or conversion benchmarks.
