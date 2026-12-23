@@ -1894,3 +1894,7 @@ Weak families were removed here when they reduced to a generic checklist, requir
 - 옛 URL 2개는 리디렉트 스텁(`noindex,follow`, canonical, 즉시 meta refresh)으로 유지해 외부 링크·색인 손실 방지. sitemap(98개)·Tools 목록·내부 링크·llms.txt에서 제거/교체. 관련 링크 블록의 자기 링크·중복 링크 정리. `content_audit.py`는 리디렉트 스텁을 공개 페이지 검사에서 제외.
 - handover 상단의 "이전 관리자 질문"과 "남은 항목"을 "Standing decisions"(확정 운영 원칙)으로 대체.
 - QA: fixture 9종 통과, content_audit 이슈 0, 두 리디렉트 정상 이동, Royalty/Landed 결과 정상, 페이지 오류 0.
+
+## 2026-12-23 - 마지막 점검
+
+- Landed Cost 본문의 빈 "Cost category breakdown" 블록(값이 채워지지 않던 잔여 요소) 제거. 보강 도구 5개의 빈 scenario 문단 제거. 전체 도구 페이지에서 빈 결과 칸 0건.
