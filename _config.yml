@@ -1,0 +1,18 @@
+# GitHub Pages (Jekyll) build settings.
+# Pages are plain static HTML with no front matter, so Jekyll copies them unchanged.
+# Internal working files below stay in the repository but are not published.
+exclude:
+  - README.md
+  - handover.md
+  - research
+  - tools/content_audit.py
+  - tools/build_partials.py
+  - tools/balance_analysis_fixtures.js
+  - tools/cards_per_sheet_fixtures.js
+  - tools/crowdfunding_analytics_fixtures.js
+  - tools/crowdfunding_analytics_browser_qa.mjs
+  - tools/custom_dice_fixtures.js
+  - tools/dice_pool_fixtures.js
+  - tools/draw_probability_fixtures.js
+  - tools/expected_value_fixtures.js
+  - tools/exploding_dice_fixtures.js

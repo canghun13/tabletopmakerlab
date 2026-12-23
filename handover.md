@@ -1835,3 +1835,11 @@ Weak families were removed here when they reduced to a generic checklist, requir
 - 전 페이지 100개에 og:image(`/assets/og/tabletop-maker-lab.png`, 1200×630)와 `twitter:card` 추가.
 - Playtesting 도구 4개 브레드크럼(화면·JSON-LD)에 허브 링크 추가.
 - CSS: 비교표(Quote/Pledge Tier 등) 이중 스크롤 제거, 보고서형 도구는 1100px 이상에서 결과 표를 전체 폭으로 표시.
+
+## 2026-12-23 - 헤더/푸터 정적 HTML화, 내부 문서 비공개
+
+- 상단 메뉴·푸터가 JS fetch로만 들어가 원본 HTML에 Guides/Reference/About/Contact/Privacy 링크가 없던 문제 해결. `tools/build_partials.py`가 `partials/*.html`을 100개 페이지의 `data-partial` 자리에 정적으로 삽입(`<!--/partial-->` 표식, 재실행해도 변화 없음). **partials를 고친 뒤에는 반드시 `python3 tools/build_partials.py` 실행.** `site.js`는 자리가 비어 있을 때만 fetch(대체 경로 유지).
+- 푸터에 Workflows 열 추가(6개 워크플로 허브 링크), 연도는 정적 2026 + JS 갱신. Guides/Reference 하위 페이지에서도 메뉴 현재 위치 표시.
+- `site.js` 참조를 전 페이지 `?v=20261223`로 통일.
+- `_config.yml` 추가: GitHub Pages(Jekyll)가 `README.md`, `handover.md`, `research/`, `tools/*.py`, fixture/QA 스크립트를 공개 사이트에 올리지 않도록 제외(저장소에는 그대로 있음). 페이지 HTML은 front matter가 없어 Jekyll이 그대로 복사.
+- QA: 헤더/푸터 각 1개(중복 삽입 없음), partial fetch 0건, 모바일 메뉴 열림·aria-expanded 정상, 페이지 오류 0, content_audit 이슈 0.

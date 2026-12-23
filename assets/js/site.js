@@ -62,6 +62,7 @@
   const partial = async (slot, url) => {
     const host = document.querySelector(slot);
     if (!host) return;
+    if (host.children.length) return; // statically inserted by tools/build_partials.py
     try { const response = await fetch(url); if (!response.ok) throw new Error(); host.innerHTML = await response.text(); }
     catch { host.innerHTML = ""; }
   };
@@ -71,7 +72,7 @@
     const toggle = document.querySelector('[data-nav-toggle]'); const nav = document.querySelector('[data-site-nav]');
     if (toggle && nav) toggle.addEventListener('click', () => { const open = nav.classList.toggle('is-open'); toggle.setAttribute('aria-expanded', String(open)); root.classList.toggle('nav-open', open); });
     const current = location.pathname.replace(/index\.html$/, '');
-    document.querySelectorAll('.site-nav a').forEach((link) => { if (link.getAttribute('href') === current || (current.startsWith('/tools/') && link.getAttribute('href') === '/tools/')) link.classList.add('is-current'); });
+    document.querySelectorAll('.site-nav a').forEach((link) => { if (link.getAttribute('href') === current || ['/tools/','/guides/','/reference/'].some((section) => current.startsWith(section) && link.getAttribute('href') === section)) link.classList.add('is-current'); });
     refreshPrintSummaries();
   };
   document.addEventListener('click', (event) => {
