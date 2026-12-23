@@ -3,7 +3,7 @@
 ## Current state (updated 2026-12-23)
 
 - **Maintainer:** Claude (from 2026-12-23; previously Codex). Repository `canghun13/tabletopmakerlab`, branch `main`, GitHub Pages + Cloudflare.
-- **Inventory:** 100 public pages = 4 core + Tools index + 6 workflow hubs + 69 tools + Guides index + 12 guides + Reference index + 6 reference pages. All in `sitemap.xml`.
+- **Inventory:** 98 public pages = 4 core + Tools index + 6 workflow hubs + 67 tools + Guides index + 12 guides + Reference index + 6 reference pages. All in `sitemap.xml`. Two redirect stubs (not in sitemap, `noindex`, canonical + instant meta refresh): `advance-recoupment-calculator.html` → Board Game Royalty Calculator, `freight-cost-per-game-calculator.html` → Landed Cost Calculator.
 - **How pages are built:** static HTML. Header/footer come from `partials/` via `python3 tools/build_partials.py`. Shared assets use `?v=YYYYMMDD` cache keys.
 - **Not published:** `README.md`, `handover.md`, `research/`, `tools/*.py`, fixture and QA scripts (`_config.yml`).
 - **Tests:** `node tools/<name>_fixtures.js` (9 suites), `python3 tools/content_audit.py`.
@@ -11,18 +11,14 @@
 - **Protected area:** directory badge block below the homepage footer is managed by the owner. Do not edit, delete or refactor it.
 - **Contact email:** `canghun13@naver.com`.
 
-### Open questions for the previous maintainer (unanswered)
+### Standing decisions
 
-1. Was there a rule against stating platform fees? (Fees and sources were restored on 2026-12-23 with a review date.)
-2. Where did default calculator inputs come from (card 0.31 mm, fee 8%, defect 2%, etc.)?
-3. Were "no title/H1/URL changes" and "no lastmod" owner instructions or self-imposed?
-4. Does GA4 Direct/Singapore/Ashburn traffic include automated QA sessions?
-
-### Known remaining items
-
-- Overlapping tool groups (royalty planning vs reconciliation; break-even variants; landed cost vs freight per game) were differentiated with worked examples rather than merged, to avoid breaking indexed URLs. Revisit with Search Console data.
-- Platform fee figures (Kickstarter, Gamefound) need a re-check every quarter.
-- Homepage badge block still has HTML validation errors; it is owner-managed.
+- Platform fees (Kickstarter, Gamefound) are stated as numbers with official sources and a review date on the page.
+- Calculator default inputs are illustrative examples, labelled as editable assumptions; they are not market data.
+- Titles, H1s and URLs may change when the page content changes; `lastmod` is set only for pages whose content actually changed, with that date.
+- QA browser runs block GA4 requests so test traffic does not reach analytics.
+- Overlapping tools were merged (Advance Recoupment into Royalty, Freight per Game into Landed Cost). Remaining tools each answer a different question.
+- The homepage badge block is owner-managed and is not edited.
 
 ## Project overview
 
@@ -1879,7 +1875,6 @@ Weak families were removed here when they reduced to a generic checklist, requir
 - `site.css`에 기사형 페이지 스타일(표, 콜아웃, 체크리스트, 용어집, 출처) 추가, 참조를 `?v=20261223`로 통일. `llms.txt` 현재 상태로 갱신.
 - sitemap: 오늘 실질적으로 내용이 바뀐 28개 URL에만 `lastmod 2026-12-23` 추가(나머지는 정확한 날짜가 없어 생략 유지).
 - QA: 100페이지 390/1280px 가로 넘침·NaN·헤더/푸터 누락·JS 오류 0, 중복 description 0, 깨진 링크 0, content_audit 이슈 0, 본문 5-gram 유사도 25% 초과 쌍 0.
-- 수치 갱신 주의: Kickstarter·Gamefound 수수료는 약관이 바뀔 수 있으니 분기마다 출처 페이지 재확인.
 
 ## 2026-12-23 - README·handover 정리
 
@@ -1891,3 +1886,11 @@ Weak families were removed here when they reduced to a generic checklist, requir
 - GitHub Pages 배포: `6bbd73c`, `9b3b67b`, `7c7d6c7`, `c79c933` 성공(`41fff49`는 다음 커밋에 포함되어 취소, 정상). 실제 사이트에서 Box Estimator 새 결과(220 × 220 × 20 mm), 정적 헤더/푸터(Workflows 열) 확인.
 - 실제 사이트 확인 중 발견: Box Estimator 하단 Method/Example 문단 교체가 줄바꿈 때문에 적용되지 않아 옛 설명(정육면체, `??`)이 남아 있었음 → 수정. 전수 재검사로 남은 깨짐 2곳(Component Volume `20–40%`, Sleeved Stack `×`) 추가 수정. 재검사 결과 0건.
 - `1531856` 배포 성공 후 실제 사이트 확인: 새 가이드·레퍼런스(검토일 표시) 정상, `handover.md`와 `research/*.md`는 404로 비공개 처리 확인.
+
+## 2026-12-23 - 겹치는 도구 통합, 결정 사항 정리
+
+- Advance Recoupment Calculator → Board Game Royalty Calculator로 통합: Royalty에 "Copies to recoup the advance" 결과와 recoupment 설명 추가, 결과 라벨을 의미 있는 이름으로 교체. 기본값 2,500 copies(기존 Advance 페이지와 동일).
+- Freight Cost per Game Calculator → Landed Cost Calculator로 통합: "Logistics per game", "Logistics as % of manufacturing", 출고 수량 ±20% 시나리오와 컨테이너 예시 설명 추가.
+- 옛 URL 2개는 리디렉트 스텁(`noindex,follow`, canonical, 즉시 meta refresh)으로 유지해 외부 링크·색인 손실 방지. sitemap(98개)·Tools 목록·내부 링크·llms.txt에서 제거/교체. 관련 링크 블록의 자기 링크·중복 링크 정리. `content_audit.py`는 리디렉트 스텁을 공개 페이지 검사에서 제외.
+- handover 상단의 "이전 관리자 질문"과 "남은 항목"을 "Standing decisions"(확정 운영 원칙)으로 대체.
+- QA: fixture 9종 통과, content_audit 이슈 0, 두 리디렉트 정상 이동, Royalty/Landed 결과 정상, 페이지 오류 0.

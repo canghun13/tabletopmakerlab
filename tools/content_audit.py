@@ -47,6 +47,8 @@ def words(text):
 
 
 pages = sorted(page for page in Path(".").rglob("*.html") if "partials" not in page.parts)
+# Redirect stubs for merged tools (meta refresh + canonical to the new page) are not public pages.
+pages = [page for page in pages if 'http-equiv="refresh"' not in page.read_text(encoding="utf-8", errors="ignore")]
 link_sources = pages + sorted(Path("partials").glob("*.html"))
 anchors = {}
 inbound = defaultdict(list)

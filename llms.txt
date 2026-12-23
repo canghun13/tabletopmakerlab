@@ -2,7 +2,7 @@
 
 > Free tools for board game designers, creators & publishers.
 
-Tabletop Maker Lab is a static, creator-first workbench for tabletop game planning. It has 69 browser-based tools in six workflow groups plus the original calculator set, 12 guides and 6 reference pages. All calculations run in the browser on numbers the user enters; uploaded CSV and image files stay on the user's device.
+Tabletop Maker Lab is a static, creator-first workbench for tabletop game planning. It has 67 browser-based tools in six workflow groups plus the original calculator set, 12 guides and 6 reference pages. All calculations run in the browser on numbers the user enters; uploaded CSV and image files stay on the user's device.
 
 ## Core pages
 
