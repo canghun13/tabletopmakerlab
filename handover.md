@@ -1826,3 +1826,12 @@ Weak families were removed here when they reduced to a generic checklist, requir
 - reinforcement 6개 도구의 결과 라벨 'First/Second/Third measure'를 실제 의미 라벨로 교체.
 - 변경 JS 5개와 calculators.css 참조에 `?v=20261223` 캐시 무효화.
 - QA: 기존 fixture 전부 통과(6,139+), 28개 도구 기본값 동일(Box 제외 의도적 변경), 빈칸 시 이전 결과 잔존 0건, 0 입력 비유한값 0건, 복구/Reset 정상, 페이지 오류 0.
+
+## 2026-12-23 - 텍스트 깨짐·홈·메타 정리
+
+- 인코딩 깨짐(`???`, `??`, 한자/한글 잔재) 25곳 수정: 도구 14개 + Contact + Privacy. 대부분 소유격 `'s`, 대시, `×`, 화살표 복원. 전체 HTML 재검사 결과 0건.
+- 홈: 화면에 보이던 `>` 잔여 문자 제거, "Anchor tools in development / planned tool" 문구를 현재 상태로 교체, 대표 도구 카드 3→6개, Reference 버튼 추가. 사용자 관리 배지 영역은 바이트 단위 동일(검증함).
+- 5개 도구(Board Fold, Campaign Profit, Component Weight, Insert Clearance, Print-and-Play)와 Inventory Runway의 description·og:description·JSON-LD 설명을 제목 반복에서 실제 설명으로 교체.
+- 전 페이지 100개에 og:image(`/assets/og/tabletop-maker-lab.png`, 1200×630)와 `twitter:card` 추가.
+- Playtesting 도구 4개 브레드크럼(화면·JSON-LD)에 허브 링크 추가.
+- CSS: 비교표(Quote/Pledge Tier 등) 이중 스크롤 제거, 보고서형 도구는 1100px 이상에서 결과 표를 전체 폭으로 표시.

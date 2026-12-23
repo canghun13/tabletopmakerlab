@@ -18,3 +18,7 @@
 [data-calc-state="invalid"] .utility button{opacity:.55;cursor:not-allowed}
 [aria-invalid="true"]{outline:2px solid #c2410c;outline-offset:1px}
 @media print{[data-calc-state="invalid"] .result-panel,[data-calc-state="invalid"] .quote-results{display:none!important}}
+/* one scroll container for comparison tables */
+.quote-results{overflow-x:auto}.quote-results .quote-table{display:table;overflow:visible}
+/* report tools: give wide result tables the full page width on desktop */
+@media(min-width:1100px){.calc-shell:has(.result-panel .report-table-wrap table){grid-template-columns:minmax(0,1fr)}}
