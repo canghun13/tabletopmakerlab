@@ -1,4 +1,28 @@
-# Tabletop Maker Lab ??Project Handover
+# Tabletop Maker Lab — Project Handover
+
+## Current state (updated 2026-12-23)
+
+- **Maintainer:** Claude (from 2026-12-23; previously Codex). Repository `canghun13/tabletopmakerlab`, branch `main`, GitHub Pages + Cloudflare.
+- **Inventory:** 100 public pages = 4 core + Tools index + 6 workflow hubs + 69 tools + Guides index + 12 guides + Reference index + 6 reference pages. All in `sitemap.xml`.
+- **How pages are built:** static HTML. Header/footer come from `partials/` via `python3 tools/build_partials.py`. Shared assets use `?v=YYYYMMDD` cache keys.
+- **Not published:** `README.md`, `handover.md`, `research/`, `tools/*.py`, fixture and QA scripts (`_config.yml`).
+- **Tests:** `node tools/<name>_fixtures.js` (9 suites), `python3 tools/content_audit.py`.
+- **Search status (last supplied data, 2026-12-01 review):** Google 46 indexed / 54 "Discovered – currently not indexed" (unchanged since 2026-09-05), 0 Google clicks to date; Bing small but growing. Cohort list: `research/indexing-cohort-2026-10-16.json`.
+- **Protected area:** directory badge block below the homepage footer is managed by the owner. Do not edit, delete or refactor it.
+- **Contact email:** `canghun13@naver.com`.
+
+### Open questions for the previous maintainer (unanswered)
+
+1. Was there a rule against stating platform fees? (Fees and sources were restored on 2026-12-23 with a review date.)
+2. Where did default calculator inputs come from (card 0.31 mm, fee 8%, defect 2%, etc.)?
+3. Were "no title/H1/URL changes" and "no lastmod" owner instructions or self-imposed?
+4. Does GA4 Direct/Singapore/Ashburn traffic include automated QA sessions?
+
+### Known remaining items
+
+- Overlapping tool groups (royalty planning vs reconciliation; break-even variants; landed cost vs freight per game) were differentiated with worked examples rather than merged, to avoid breaking indexed URLs. Revisit with Search Console data.
+- Platform fee figures (Kickstarter, Gamefound) need a re-check every quarter.
+- Homepage badge block still has HTML validation errors; it is owner-managed.
 
 ## Project overview
 
@@ -9,7 +33,7 @@
 - **Analytics:** GA4 `G-V25YKRCX01`.
 - **Source of truth:** This GitHub repository. Always pull it before working.
 
-This is a practical creator workbench?遊춐t a generic board-game playing site. Its five work areas are Game Math, Components, Production, Crowdfunding, and Publishing.
+This is a practical creator workbench, not a generic board-game playing site. Its five work areas are Game Math, Components, Production, Crowdfunding, and Publishing.
 
 ## Technical and content rules
 
@@ -45,7 +69,7 @@ This is a practical creator workbench?遊춐t a generic board-game playing site.
 5. Run automated checks and browser rendering checks.
 6. Add a dated work log here, then commit and push.
 
-## 2026-07-23 ??Phase 1 foundation
+## 2026-07-23 - Phase 1 foundation
 
 ### Completed
 
@@ -83,7 +107,7 @@ This is a practical creator workbench?遊춐t a generic board-game playing site.
 
 ### Commit
 
-- `9b72d62` ??`Build Tabletop Maker Lab phase one foundation` (pushed to `main`)
+- `9b72d62` - `Build Tabletop Maker Lab phase one foundation` (pushed to `main`)
 
 ## 2026-07-23 - Deployed browser rendering verification
 
@@ -296,7 +320,7 @@ This is a practical creator workbench?遊춐t a generic board-game playing site.
 
 - JavaScript syntax passed for `production-calculators.js` and `site.js`; `sitemap.xml` parsed successfully; `git diff --check` passed.
 - Local browser DOM checks confirmed one H1, Header/Footer partials, GA4 ID, canonical URL, static JSON-LD with `WebApplication` and `BreadcrumbList`, finite default output, no `.html">` leak, and no horizontal overflow on all five new tools.
-- Calculation/Reset checks: Quote winner `Quote 3 ??Quote 1 ??Quote 3`; Landed Cost `$25,850.00 ??$30,050.00 ??$25,850.00`; Freight `$1.87 ??$3.73 ??$1.87`; Overage `3,300 ??3,500 ??3,300`; Reserve `115 ??232 ??115`.
+- Calculation/Reset checks: Quote winner `Quote 3 → Quote 1 → Quote 3`; Landed Cost `$25,850.00 → $30,050.00 → $25,850.00`; Freight `$1.87 → $3.73 → $1.87`; Overage `3,300 → 3,500 → 3,300`; Reserve `115 → 232 → 115`.
 - Negative input checks on each tool displayed the validation message and preserved finite output (no `NaN` or `Infinity`).
 - Browser rendering at desktop `1440x1000` and mobile `390x844` passed for all five Production tools and the Tools hub: Header/Footer present, controls inside viewport, and no horizontal overflow. Homepage Production link and one existing Components calculator were also checked. Browser console error log was empty.
 - Corrected the Homepage category links for unreleased Game Math, Crowdfunding, and Publishing workstations to the Tools hub rather than nonexistent fragment targets; the Components and Production cards retain their released-section anchors.
@@ -331,7 +355,7 @@ This is a practical creator workbench?遊춐t a generic board-game playing site.
 - Pledge Tier Margin: compares three tiers by per-backer variable cost, fees, contribution, margin rate, expected-backers contribution, and highlights the highest margin rate.
 - Stretch Goal Cost: keeps fixed tooling/other cost separate from per-backer incremental product, packaging, freight, fulfillment, reserve, and other cost; it reports current and expected-final scenarios without treating an unlock value as cost.
 - Add-on Profit: separates unit contribution from one-time setup cost and reports net expected contribution and break-even units.
-- Shipping Subsidy: calculates each region???actual shipping plus handling less shipping charged after entered fees, then reports weighted total subsidy across Domestic, Nearby International, and Rest of World inputs.
+- Shipping Subsidy: calculates each region's actual shipping plus handling less shipping charged after entered fees, then reports weighted total subsidy across Domestic, Nearby International, and Rest of World inputs.
 
 ### Changed files
 
@@ -347,7 +371,7 @@ This is a practical creator workbench?遊춐t a generic board-game playing site.
 
 - `crowdfunding-calculators.js` syntax, sitemap XML parsing, and `git diff --check` passed.
 - Local browser checks confirmed Header/Footer, one H1, GA4, canonical, one static JSON-LD `@graph` with `WebApplication` and `BreadcrumbList`, finite results, and no horizontal overflow on all five tools.
-- Changed-input / Reset checks passed: Break-even `544 ??????544`; Stretch Goal `$6,482.50 ??$11,965.00 ??$6,482.50`; Add-on `$8.40 ??-$5.40 ??$8.40`; Shipping Subsidy `$3.62 ??-$3.01 ??$3.62`. Tier ranking changed from `Core pledge` to `Deluxe pledge` when the Core price was reduced.
+- Changed-input / Reset checks passed: Break-even `544 → (changed) → 544`; Stretch Goal `$6,482.50 → $11,965.00 → $6,482.50`; Add-on `$8.40 → -$5.40 → $8.40`; Shipping Subsidy `$3.62 → -$3.01 → $3.62`. Tier ranking changed from `Core pledge` to `Deluxe pledge` when the Core price was reduced.
 - Desktop `1440x1000` and mobile `390x844` checks passed for all five Crowdfunding tools and Tools hub: controls remained in bounds, no horizontal overflow, Header/Footer present. Homepage and an existing Production calculator were also rendered. Console error log was empty.
 - Negative-input checks on every Crowdfunding tool showed the validation message and retained finite output without `NaN` or `Infinity`.
 
@@ -1856,3 +1880,8 @@ Weak families were removed here when they reduced to a generic checklist, requir
 - sitemap: 오늘 실질적으로 내용이 바뀐 28개 URL에만 `lastmod 2026-12-23` 추가(나머지는 정확한 날짜가 없어 생략 유지).
 - QA: 100페이지 390/1280px 가로 넘침·NaN·헤더/푸터 누락·JS 오류 0, 중복 description 0, 깨진 링크 0, content_audit 이슈 0, 본문 5-gram 유사도 25% 초과 쌍 0.
 - 수치 갱신 주의: Kickstarter·Gamefound 수수료는 약관이 바뀔 수 있으니 분기마다 출처 페이지 재확인.
+
+## 2026-12-23 - README·handover 정리
+
+- README: 저장소 구조를 현재 상태(도구 69개, 허브 6개, 가이드 12, 레퍼런스 6, `_config.yml`, `assets/og`, `research`)로 갱신하고, partials 빌드·fixture 실행·`?v=` 캐시 키 규칙을 작업 규칙에 추가.
+- handover: 맨 위에 "Current state" 요약(재고, 빌드 방식, 비공개 파일, 테스트, 검색 현황, 보호 영역, 미해결 질문, 남은 항목)을 두고, 아래는 날짜별 작업 로그로 유지. 제목·초기 기록의 글자 깨짐 정리(과거 기록 내 `???` 인용 예시는 원문 기록이므로 유지).
