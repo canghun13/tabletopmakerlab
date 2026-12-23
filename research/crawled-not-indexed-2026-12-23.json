@@ -1,0 +1,83 @@
+{
+ "observedAt": "2026-12-23",
+ "chartThrough": "2026-12-18",
+ "status": "Crawled - currently not indexed",
+ "urls": [
+  {
+   "url": "https://tabletopmakerlab.com/guides/landed-cost-explained.html",
+   "lastCrawl": "2026-08-01"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/tools/freight-cost-per-game-calculator.html",
+   "lastCrawl": "2026-07-29"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/tools/backer-break-even-calculator.html",
+   "lastCrawl": "2026-07-29"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/tools/dice-pool-probability-calculator.html",
+   "lastCrawl": "2026-07-25"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/guides/kickstarter-fees.html",
+   "lastCrawl": "2026-07-25"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/reference/manufacturing-glossary.html",
+   "lastCrawl": "2026-07-24"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/tools/card-draw-probability-calculator.html",
+   "lastCrawl": "2026-07-24"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/guides/prototype-manufacturing-checklist.html",
+   "lastCrawl": "2026-07-24"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/tools/dice-probability-calculator.html",
+   "lastCrawl": "2026-07-24"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/reference/card-stock-sleeves.html",
+   "lastCrawl": "2026-07-24"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/tools/defect-replacement-copy-reserve-calculator.html",
+   "lastCrawl": "2026-07-24"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/tools/stretch-goal-cost-calculator.html",
+   "lastCrawl": "2026-07-24"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/tools/punchboard-token-yield-calculator.html",
+   "lastCrawl": "2026-07-24"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/reference/card-sizes.html",
+   "lastCrawl": "2026-07-24"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/tools/exploding-dice-calculator.html",
+   "lastCrawl": "2026-07-24"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/tools/print-and-play-sheet-calculator.html",
+   "lastCrawl": "2026-07-24"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/tools/campaign-profit-scenario-calculator.html",
+   "lastCrawl": "2026-07-24"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/tools/insert-clearance-calculator.html",
+   "lastCrawl": "2026-07-24"
+  },
+  {
+   "url": "https://tabletopmakerlab.com/tools/inventory-runway-calculator.html",
+   "lastCrawl": "2026-07-24"
+  }
+ ]
+}

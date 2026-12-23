@@ -32,3 +32,10 @@
 /* homepage: six cards as 3 + 3; stacked buttons align left on phones */
 @media(min-width:900px){.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.button.alt{margin-left:0}.button:not(.alt){margin-right:8px}}
+/* data tables inside calculator copy */
+.table-scroll{overflow-x:auto;margin:16px 0 10px}
+.data-table{width:100%;border-collapse:collapse;font-size:15px}
+.data-table th,.data-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.data-table thead th{background:var(--ink);color:var(--paper);font-size:13px}
+.data-table tbody tr:nth-child(even){background:#fbfaf5}
+@media(max-width:520px){.data-table{font-size:13px}.data-table th,.data-table td{padding:7px 6px}}

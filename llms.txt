@@ -2,14 +2,14 @@
 
 > Free tools for board game designers, creators & publishers.
 
-Tabletop Maker Lab is a static, creator-first workbench for tabletop game planning. It has 67 browser-based tools in six workflow groups plus the original calculator set, 12 guides and 6 reference pages. All calculations run in the browser on numbers the user enters; uploaded CSV and image files stay on the user's device.
+Tabletop Maker Lab is a static, creator-first workbench for tabletop game planning. It has 68 browser-based tools in six workflow groups plus the original calculator set, 14 guides and 9 reference pages. All calculations run in the browser on numbers the user enters; uploaded CSV and image files stay on the user's device.
 
 ## Core pages
 
 - [Home](https://tabletopmakerlab.com/): Site overview.
 - [Tools](https://tabletopmakerlab.com/tools/): Every tool, grouped by Game Math, Components, Production, Crowdfunding, Publishing and the workflow hubs.
-- [Guides](https://tabletopmakerlab.com/guides/): Kickstarter and Gamefound fees, quote comparison, Incoterms, landed cost, print run size, distribution margins and royalties, playtesting.
-- [Reference](https://tabletopmakerlab.com/reference/): Card sizes, card stock and sleeves, box and board sizes, punchboard specs, manufacturing glossary, rulebook sections.
+- [Guides](https://tabletopmakerlab.com/guides/): Kickstarter and Gamefound fees, quote comparison, Incoterms, landed cost, print run size, distribution margins and royalties, what publishers pay for a game, playtest planning and blind playtests.
+- [Reference](https://tabletopmakerlab.com/reference/): Card sizes, cards per sheet, sleeved deck height, print sizes in pixels, card stock and sleeves, box and board sizes, punchboard specs, manufacturing glossary, rulebook sections.
 - [About](https://tabletopmakerlab.com/about.html): Editorial approach and limits.
 
 ## Workflow hubs

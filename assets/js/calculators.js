@@ -20,11 +20,13 @@ sheet(r){
   if(key==='need'&&!Number.isSafeInteger(value))return invalid('Cards needed must be a whole number within the supported numeric range.',control);
   values[key]=value;
  }
+ const unit=(r.querySelector('[name="unit"]')||{}).value,scale=unit==='in'?25.4:unit==='cm'?10:1;
+ for(const key of ['sheet-w','sheet-h','card-w','card-h','bleed','gutter','margin'])values[key]*=scale;
  const sw=values['sheet-w'],sh=values['sheet-h'],cw=values['card-w']+values.bleed*2,ch=values['card-h']+values.bleed*2,m=values.margin,g=values.gutter,need=values.need;
  const usableW=sw-2*m,usableH=sh-2*m,area=sw*sh;
  if(![cw,ch,cw+g,ch+g,usableW,usableH,area].every(Number.isFinite)||area<=0)return invalid('Measurements exceed the supported numeric range. Use values closer in scale.');
  // One card needs no following gutter. Check its footprint before dividing.
- const fit=(w,h)=>w>usableW||h>usableH?0:(1+Math.floor((usableW-w)/(w+g)))*(1+Math.floor((usableH-h)/(h+g)));
+ const slack=1e-7,fit=(w,h)=>w>usableW+slack||h>usableH+slack?0:(1+Math.max(0,Math.floor((usableW-w)/(w+g)+slack)))*(1+Math.max(0,Math.floor((usableH-h)/(h+g)+slack)));
  const normal=fit(cw,ch),rot=fit(ch,cw),best=Math.max(normal,rot),sheets=best?Math.ceil(need/best):0,used=best*cw*ch,waste=Math.max(0,100-used/area*100);
  if(![normal,rot,sheets].every(Number.isSafeInteger)||![used,waste].every(Number.isFinite))return invalid('Measurements exceed the supported numeric range. Use values closer in scale.');
  r.dataset.sheetState='valid';actions(false);
@@ -34,4 +36,9 @@ sheet(r){
  set(r,'c',`${Math.round(waste)}% estimated unused area`);set(r,'d','bleed is included in footprint');
  status(r,best?'Commercial imposition and finishing requirements can change final yield.':'Neither orientation fits. Increase sheet size or reduce card size, bleed, gutters, or margins.');
 }};
-document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-calc]').forEach(r=>{const run=()=>{if(r.dataset.calc!=='sheet'&&!TMLguard(r,GCFG[r.dataset.calc]))return;calc[r.dataset.calc](r)};r.addEventListener('input',run);r.addEventListener('change',run);$('.reset',r)?.addEventListener('click',()=>{r.querySelector('form').reset();run();status(r,'Defaults restored.')});$('.copy',r)?.addEventListener('click',()=>copy(r));$('.print',r)?.addEventListener('click',()=>{window.print()});run()}));})();
+const sheetSizes={letter:[215.9,279.4],legal:[215.9,355.6],tabloid:[279.4,431.8],s12x18:[304.8,457.2],s13x19:[330.2,482.6],a4:[210,297],a3:[297,420],sra3:[320,450]},cardSizes={poker:[63.5,88.9],pokermm:[63,88],bridge:[57.15,88.9],minius:[41,63],minieu:[44,68],euro:[59,92],tarot:[69.85,120.65],square:[63.5,63.5],business:[88.9,50.8],c3x5:[76.2,127],c4x6:[101.6,152.4]};
+const sheetExtras=r=>{const unitEl=r.querySelector('[name="unit"]');if(!unitEl)return;const f=u=>u==='in'?25.4:u==='cm'?10:1,trim=(x,u)=>String(Number(x.toFixed(u==='in'?4:u==='cm'?3:2))),field=k=>r.querySelector(`[name="${k}"]`);let last=unitEl.value;
+unitEl.addEventListener('change',()=>{const next=unitEl.value;['sheet-w','sheet-h','card-w','card-h','bleed','gutter','margin'].forEach(k=>{const el=field(k),x=Number(el.value);if(el.value.trim()&&Number.isFinite(x))el.value=trim(x*f(last)/f(next),next)});last=next});
+const preset=(name,map,w,h)=>{const el=field(name);el.addEventListener('change',()=>{const v=map[el.value];if(!v)return;field(w).value=trim(v[0]/f(unitEl.value),unitEl.value);field(h).value=trim(v[1]/f(unitEl.value),unitEl.value)});[w,h].forEach(k=>field(k).addEventListener('input',()=>{el.value=''}))};
+preset('sheet-preset',sheetSizes,'sheet-w','sheet-h');preset('card-preset',cardSizes,'card-w','card-h');r.querySelector('.reset').addEventListener('click',()=>{last='mm'})};
+document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-calc]').forEach(r=>{if(r.dataset.calc==='sheet')sheetExtras(r);const run=()=>{if(r.dataset.calc!=='sheet'&&!TMLguard(r,GCFG[r.dataset.calc]))return;calc[r.dataset.calc](r)};r.addEventListener('input',run);r.addEventListener('change',run);$('.reset',r)?.addEventListener('click',()=>{r.querySelector('form').reset();run();status(r,'Defaults restored.')});$('.copy',r)?.addEventListener('click',()=>copy(r));$('.print',r)?.addEventListener('click',()=>{window.print()});run()}));})();

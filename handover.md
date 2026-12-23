@@ -3,11 +3,11 @@
 ## Current state (updated 2026-12-23)
 
 - **Maintainer:** Claude (from 2026-12-23; previously Codex). Repository `canghun13/tabletopmakerlab`, branch `main`, GitHub Pages + Cloudflare.
-- **Inventory:** 98 public pages = 4 core + Tools index + 6 workflow hubs + 67 tools + Guides index + 12 guides + Reference index + 6 reference pages. All in `sitemap.xml`. Two redirect stubs (not in sitemap, `noindex`, canonical + instant meta refresh): `advance-recoupment-calculator.html` → Board Game Royalty Calculator, `freight-cost-per-game-calculator.html` → Landed Cost Calculator.
+- **Inventory:** 104 public pages = 4 core + Tools index + 6 workflow hubs + 68 tools + Guides index + 14 guides + Reference index + 9 reference pages. All in `sitemap.xml`. Two redirect stubs (not in sitemap, `noindex`): `advance-recoupment-calculator.html` → Royalty Calculator, `freight-cost-per-game-calculator.html` → Landed Cost Calculator.
 - **How pages are built:** static HTML. Header/footer come from `partials/` via `python3 tools/build_partials.py`. Shared assets use `?v=YYYYMMDD` cache keys.
 - **Not published:** `README.md`, `handover.md`, `research/`, `tools/*.py`, fixture and QA scripts (`_config.yml`).
 - **Tests:** `node tools/<name>_fixtures.js` (8 suites), `python3 tools/content_audit.py`.
-- **Search status (last supplied data, 2026-12-01 review):** Google 46 indexed / 54 "Discovered – currently not indexed" (unchanged since 2026-09-05), 0 Google clicks to date; Bing small but growing. Cohort list: `research/indexing-cohort-2026-10-16.json`.
+- **Search status (data supplied 2026-12-23):** Google 54 "Discovered – not indexed" (same 54 URLs since 2026-09-05) + 19 "Crawled – not indexed" (all last crawled 2026-07-24 to 08-01, before the December rewrites; list in `research/crawled-not-indexed-2026-12-23.json`). First Google click recorded 2026-12-15. Bing page report 449 impressions / 9 clicks / 54 pages. No ads on the site yet.
 - **Protected area:** directory badge block below the homepage footer is managed by the owner. Do not edit, delete or refactor it.
 - **Contact email:** `canghun13@naver.com`.
 
@@ -1922,3 +1922,31 @@ Weak families were removed here when they reduced to a generic checklist, requir
 - 푸터: Workflows 열 추가 뒤 4번째 열이 아랫줄로 밀리던 배치를 4열로 수정, 어두운 배경에 묻히던 로고 첫 막대 표시, 모바일에서 "© 2026"이 세 줄로 갈라지던 문제 수정.
 - 홈: 도구 카드 3+3 배치, 모바일 두 번째 버튼 들여쓰기 제거. Tools 목록: 6개 도구의 동일 설명을 실제 설명으로 교체, 묶음 이름 변경. Session Planner: "?." 겹침 제거.
 - 화면 확인 범위: 페이지 유형별 14개를 390/1280px 스크린샷으로 확인.
+
+## 2026-12-23 - 주간 작업: 롱테일 신규 6개, 색인 제외 페이지 보강
+
+**자료 판독**
+- GSC 실적 2026-09-22~12-21: 노출 35, 클릭 1(12-15, 홈, 모바일). 이전 창과 기간이 달라 증감 비교 안 함.
+- 색인: "발견됨" 54개는 10-16 코호트와 동일(추가/제거 0). "크롤링됨-색인 안 됨" 19개가 처음 제공됨. 마지막 크롤링이 전부 7/24~8/1이라 12월 재작성 이후 내용은 아직 평가받지 않음.
+- Bing(기간 표시 없음): 페이지 449/9/54개, 키워드 431/9/312개. 직전 420/8/52, 416/8/285. 롱테일 묶음: 용지별 카드 수, 슬리브 덱 높이, 익스플로딩·리롤, 룰북 섹션, 블라인드 테스트, 로열티/판매가, 픽셀 규격.
+- GA4 11-25~12-22: 활성 121, Direct 114, Singapore 47. Bing organic 세션 9, Google organic 1. Direct/Singapore는 봇·QA 혼입 가능성이 커 실사용자 근거로 쓰지 않음.
+
+**신규 (기존 페이지 중복 확인 후)**
+- `reference/cards-per-sheet-chart.html`: 용지 8종 × 카드 표. 경쟁(marsupialpapers)에는 표·블리드·프리셋 없음.
+- `reference/sleeved-deck-height-chart.html`: 10~300장 높이, 덱 박스 내부 치수. 기존 card-stock 페이지는 재질 설명, 이 페이지는 조회용.
+- `reference/board-game-print-sizes-pixels.html`: 카드·보드·토큰 픽셀 규격.
+- `guides/how-to-run-a-blind-playtest.html`: 진행 대본·관찰 양식·디브리핑 질문. 기존 playtest-plan은 세션 계획, readiness 도구는 사전 점검.
+- `guides/how-much-can-you-sell-a-board-game-for.html`: 소매가별 부당 로열티, 선급금. distribution-royalties는 유통 구조 설명.
+- `tools/board-game-production-cost-calculator.html`: 부품별 원가(BOM), 셋업비 분산, 인쇄 부수 3개 비교. Landed Cost는 제조비 합계를 입력받으므로 역할이 다름. JS는 `production-calculators.js`의 `bom`.
+- 만들지 않음: 익스플로딩 주사위 평균표 독립 페이지(iamkate, enworld 등 강한 경쟁, 자기잠식) → 기존 계산기에 표로 추가. 확률 숙제형 토큰 문제(수익 의도 낮음).
+
+**보강**
+- Cards per Sheet: mm/in/cm 단위, 용지 8종·카드 11종 프리셋, 인치 부동소수 오차 허용(1e-7).
+- 확률표 추가: Dice(2d6, 3d6), Dice Pool, Card Draw, Reroll, Exploding(한 면/두 면 폭발 평균, 목표치 확률). Fraction으로 계산.
+- 계산 예시·표 추가: Backer Break-even, Stretch Goal, Defect Reserve, Punchboard Yield, Board Fold. Rulebook Sections에 표준 순서표.
+- 신규 페이지로 가는 내부 링크를 관련 기존 페이지에 추가. 홈 카드 1개(주사위 → 제작 원가)를 교체.
+
+**다음 판단 기준**
+- 19개 재크롤링 여부와 신규 6개의 Bing 노출. 새 묶음은 이 결과에서 반응이 있는 주제(카드 인쇄, 제작 원가, 로열티)로 확장.
+- 수익화 우선순위: 제작 원가·견적·크라우드펀딩·로열티 > 인쇄 규격 > 주사위 확률. 광고는 실제 검색 유입이 생긴 뒤 검토.
+- QA: 기존 fixture 8종 통과, 36개 계산기 0/1/2/0.5/1,000,000 입력 비유한값 0, HTML 검사 오류 0, 390/1280px 가로 넘침 0, 신규·주요 변경 14개 화면 확인.
