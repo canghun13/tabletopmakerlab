@@ -1890,3 +1890,4 @@ Weak families were removed here when they reduced to a generic checklist, requir
 
 - GitHub Pages 배포: `6bbd73c`, `9b3b67b`, `7c7d6c7`, `c79c933` 성공(`41fff49`는 다음 커밋에 포함되어 취소, 정상). 실제 사이트에서 Box Estimator 새 결과(220 × 220 × 20 mm), 정적 헤더/푸터(Workflows 열) 확인.
 - 실제 사이트 확인 중 발견: Box Estimator 하단 Method/Example 문단 교체가 줄바꿈 때문에 적용되지 않아 옛 설명(정육면체, `??`)이 남아 있었음 → 수정. 전수 재검사로 남은 깨짐 2곳(Component Volume `20–40%`, Sleeved Stack `×`) 추가 수정. 재검사 결과 0건.
+- `1531856` 배포 성공 후 실제 사이트 확인: 새 가이드·레퍼런스(검토일 표시) 정상, `handover.md`와 `research/*.md`는 404로 비공개 처리 확인.
