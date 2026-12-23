@@ -1885,3 +1885,8 @@ Weak families were removed here when they reduced to a generic checklist, requir
 
 - README: 저장소 구조를 현재 상태(도구 69개, 허브 6개, 가이드 12, 레퍼런스 6, `_config.yml`, `assets/og`, `research`)로 갱신하고, partials 빌드·fixture 실행·`?v=` 캐시 키 규칙을 작업 규칙에 추가.
 - handover: 맨 위에 "Current state" 요약(재고, 빌드 방식, 비공개 파일, 테스트, 검색 현황, 보호 영역, 미해결 질문, 남은 항목)을 두고, 아래는 날짜별 작업 로그로 유지. 제목·초기 기록의 글자 깨짐 정리(과거 기록 내 `???` 인용 예시는 원문 기록이므로 유지).
+
+## 2026-12-23 - 배포 확인 및 후속 수정
+
+- GitHub Pages 배포: `6bbd73c`, `9b3b67b`, `7c7d6c7`, `c79c933` 성공(`41fff49`는 다음 커밋에 포함되어 취소, 정상). 실제 사이트에서 Box Estimator 새 결과(220 × 220 × 20 mm), 정적 헤더/푸터(Workflows 열) 확인.
+- 실제 사이트 확인 중 발견: Box Estimator 하단 Method/Example 문단 교체가 줄바꿈 때문에 적용되지 않아 옛 설명(정육면체, `??`)이 남아 있었음 → 수정. 전수 재검사로 남은 깨짐 2곳(Component Volume `20–40%`, Sleeved Stack `×`) 추가 수정. 재검사 결과 0건.
