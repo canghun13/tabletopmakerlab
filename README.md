@@ -24,7 +24,7 @@ The GitHub repository is the single source of truth. Work must remain portable: 
 ```text
 /
 ├── index.html, about.html, contact.html, privacy.html
-├── tools/        Tools index, 6 workflow hubs, 69 tool pages
+├── tools/        Tools index, 6 workflow hubs, 67 tool pages
 │                 + internal QA files (content_audit.py, build_partials.py, *_fixtures.js)
 ├── guides/       Guides index + 12 guides
 ├── reference/    Reference index + 6 reference pages

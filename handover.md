@@ -6,7 +6,7 @@
 - **Inventory:** 98 public pages = 4 core + Tools index + 6 workflow hubs + 67 tools + Guides index + 12 guides + Reference index + 6 reference pages. All in `sitemap.xml`. Two redirect stubs (not in sitemap, `noindex`, canonical + instant meta refresh): `advance-recoupment-calculator.html` → Board Game Royalty Calculator, `freight-cost-per-game-calculator.html` → Landed Cost Calculator.
 - **How pages are built:** static HTML. Header/footer come from `partials/` via `python3 tools/build_partials.py`. Shared assets use `?v=YYYYMMDD` cache keys.
 - **Not published:** `README.md`, `handover.md`, `research/`, `tools/*.py`, fixture and QA scripts (`_config.yml`).
-- **Tests:** `node tools/<name>_fixtures.js` (9 suites), `python3 tools/content_audit.py`.
+- **Tests:** `node tools/<name>_fixtures.js` (8 suites), `python3 tools/content_audit.py`.
 - **Search status (last supplied data, 2026-12-01 review):** Google 46 indexed / 54 "Discovered – currently not indexed" (unchanged since 2026-09-05), 0 Google clicks to date; Bing small but growing. Cohort list: `research/indexing-cohort-2026-10-16.json`.
 - **Protected area:** directory badge block below the homepage footer is managed by the owner. Do not edit, delete or refactor it.
 - **Contact email:** `canghun13@naver.com`.
@@ -1903,3 +1903,11 @@ Weak families were removed here when they reduced to a generic checklist, requir
 
 - `guides/publisher-self-publishing.html`: 같은 날 새로 쓴 예시가 착지가 $33,000을 이중 차감(기여이익에 이미 반영됨)해 전량 판매 이익을 $10,000로 잘못 표시. $43,000으로 수정하고, 현금 회수에 필요한 직접판매 약 1,417부와 1,000부만 팔린 경우(-$15,000)로 위험 설명 교체.
 - 운영 원칙의 GA4 차단 문장을 사실대로 정정(실사이트 확인 방문 일부는 GA4에 잡혔을 수 있음).
+
+## 2026-12-23 - 전수 재검산
+
+- Box Size Estimator: 접은 보드가 다른 부품 위에 놓인다는 점이 깊이에 빠져 있던 결함 수정. 최소 깊이 = 보드 두께 + 가장 높은 부품, 카드 칸 깊이 = 전체 깊이 - 보드 두께. 기본값 220 × 220 × 20 mm, 카드 5칸(이전 표시 4칸).
+- Landed Cost: 수량 1~4에서 수량 시나리오가 "0 copies: $0.00"으로 나오던 문제 수정.
+- Kickstarter 가이드: 권장 계획 요율 8%가 같은 페이지 표(8.3~8.6%)보다 낮던 모순을 8.5%로 수정. 근거 없는 문구 정리(카드 사이즈, 해외 카드). 박스 예시 칸 수, 견적 가이드 문구, About의 오래된 소개 수정.
+- 기록 정정: 도구 수 67, fixture는 9종이 아니라 8종.
+- QA: 35개 계산기의 모든 숫자 칸에 0/1/2/0.5/1,000,000 및 전체 0/1 입력, 비유한값·페이지 오류 0. 새로 쓴 가이드·레퍼런스 예시 숫자 재검산.
